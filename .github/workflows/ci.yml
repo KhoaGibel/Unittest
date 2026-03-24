@@ -1,0 +1,25 @@
+name: Java CI with Maven
+
+on:
+  push:
+    branches: [ "main", "develop" ] # Chạy khi push vào nhánh chính
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest # Chạy trên máy ảo Linux của GitHub
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4 # Lấy code từ repo về máy ảo
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven # Tự động cache các thư viện để chạy nhanh hơn lần sau
+
+    - name: Build and Run Tests
+      run: mvn test # Lệnh quan trọng nhất: Chạy toàn bộ Unit Test của bạn
